@@ -18,7 +18,7 @@ function Articles() {
             {t('section-name')}
           </h2>
         </div>
-        <ul className='grid gap-6 sm:gap-8 mb-6 sm:mb-8'>
+        <ul className='mm-list mb-6 sm:mb-8'>
           {articlesList.map((article, index) => (
             <li key={index}>
               <ArticleLink article={article} />

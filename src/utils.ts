@@ -50,10 +50,9 @@ export const formatArticleDate = (
   }).format(date);
 };
 
-// Shared style for external link buttons. Platform identity lives in the icon,
-// never in the button colour.
-export const linkButtonStyle =
-  'bg-surface-raised text-ink border-line hover:bg-surface-strong';
+// Shared style for external link buttons (design-system button, small).
+// Platform identity lives in the icon, never in the button colour.
+export const linkButtonStyle = 'mm-btn mm-btn--sm';
 
 export const addReferer = (url: string): string => {
   try {
