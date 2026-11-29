@@ -33,3 +33,5 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# Vendored design system (generated)
+design-system/css
