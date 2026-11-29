@@ -1,14 +1,22 @@
+import Head from 'next/head';
 import Home from '../src/app/home';
 
-export const metadata = {
-  title: 'Kaic Bento | Software Developer',
-  description: 'Portfólio de Kaic Bento, desenvolvedor de software',
-  authors: { name: 'Kaic Bento' },
-  keywords: 'software, developer',
-  themeColor: '#f87171',
-};
+const TITLE = 'Kaic Bento | Software Developer';
+const DESCRIPTION = 'Portfólio de Kaic Bento, desenvolvedor de software';
 
-export default Home;
+const Page = () => (
+  <>
+    <Head>
+      <title>{TITLE}</title>
+      <meta name='description' content={DESCRIPTION} />
+      <meta name='author' content='Kaic Bento' />
+      <meta name='keywords' content='software, developer' />
+    </Head>
+    <Home />
+  </>
+);
+
+export default Page;
 
 export async function getStaticProps() {
   try {

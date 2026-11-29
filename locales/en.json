@@ -1,7 +1,14 @@
 {
   "Home": {
     "Main": {
+      "language": "Language",
+      "theme": {
+        "label": "Theme",
+        "light": "Light",
+        "dark": "Dark"
+      },
       "nav": {
+        "label": "Main navigation",
         "articles": "My Articles",
         "projects": "Projects",
         "about": "About",

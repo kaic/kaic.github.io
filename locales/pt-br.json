@@ -1,7 +1,14 @@
 {
   "Home": {
     "Main": {
+      "language": "Idioma",
+      "theme": {
+        "label": "Tema",
+        "light": "Claro",
+        "dark": "Escuro"
+      },
       "nav": {
+        "label": "Navegação principal",
         "articles": "Meus Artigos",
         "projects": "Projetos",
         "about": "Sobre mim",

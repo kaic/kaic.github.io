@@ -50,17 +50,9 @@ export const formatArticleDate = (
   }).format(date);
 };
 
-// Platform-specific styling for consistency
-export const getPlatformStyle = (platform: string): string => {
-  switch (platform) {
-    case 'substack':
-      return 'bg-orange-500 bg-opacity-20 text-orange-400 border-orange-500 hover:bg-opacity-30';
-    case 'dev.to':
-      return 'bg-indigo-500 bg-opacity-20 text-indigo-300 border-indigo-500 hover:bg-opacity-30';
-    default:
-      return 'bg-red-500 bg-opacity-20 text-red-300 border-red-500 hover:bg-opacity-30';
-  }
-};
+// Shared style for external link buttons (design-system button, small).
+// Platform identity lives in the icon, never in the button colour.
+export const linkButtonStyle = 'mm-btn mm-btn--sm';
 
 export const addReferer = (url: string): string => {
   try {

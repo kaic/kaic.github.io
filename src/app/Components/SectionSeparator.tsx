@@ -1,5 +1,3 @@
 export const SectionSeparator = () => {
-  return (
-    <hr className='border-0 border-b border-dashed border-red-300 mb-2 mx-10' />
-  );
+  return <hr className='mm-rule mb-2 mx-10' />;
 };

@@ -5,27 +5,20 @@ export const Intro = () => {
   const t = useTranslations('Home.Main');
 
   return (
-    <div className='sm:text-left font-[family-name:var(--font-geist-mono)] w-full'>
+    <div className='sm:text-left w-full'>
       <div className='mb-6'>
-        <h2 className='text-2xl font-bold text-red-400 mb-3'>
+        <h2 className='font-serif text-2xl font-medium text-accent-text mb-3'>
           {t('header.tagline')}
         </h2>
-        <p className='mb-4 text-base leading-loose'>
-          {t('header.description')}
-        </p>
+        <p className='mm-reading mb-4'>{t('header.description')}</p>
 
-        <Link
-          href='#articles'
-          className='inline-flex items-center px-5 py-2.5 mt-2 rounded-lg border border-red-400 bg-red-400 bg-opacity-10 hover:bg-opacity-20 transition-all duration-300 shadow-sm shadow-red-900/20'
-        >
-          <span className='font-medium text-white hover:text-red-400 transition-colors'>
-            {t('header.cta_button')}
-          </span>
+        <Link href='#articles' className='mm-btn mt-2'>
+          {t('header.cta_button')}
           <svg
             xmlns='http://www.w3.org/2000/svg'
             viewBox='0 0 20 20'
             fill='currentColor'
-            className='w-4 h-4 ml-2 text-red-400 group-hover:translate-x-1 transition-transform'
+            aria-hidden='true'
           >
             <path
               fillRule='evenodd'
@@ -36,7 +29,7 @@ export const Intro = () => {
         </Link>
       </div>
 
-      <div className='mb-4 p-3 border-l-2 border-red-400'>
+      <div className='mb-4 pt-4 border-t border-line-subtle'>
         <div className='flex flex-col space-y-3'>
           <div className='flex items-center'>
             <div className='w-5 h-5 flex items-center justify-center mr-2'>
@@ -44,7 +37,7 @@ export const Intro = () => {
                 xmlns='http://www.w3.org/2000/svg'
                 viewBox='0 0 24 24'
                 fill='currentColor'
-                className='w-5 h-5 text-red-400'
+                className='w-5 h-5 text-accent-text'
               >
                 <path
                   fillRule='evenodd'
@@ -55,11 +48,11 @@ export const Intro = () => {
               </svg>
             </div>
             <div>
-              <span className='text-white font-medium'>
+              <span className='text-ink font-medium'>
                 {t('header.job.role')}
               </span>
               {' @ '}
-              <span className='text-white'>{t('header.job.company')}</span>
+              <span className='text-ink'>{t('header.job.company')}</span>
             </div>
           </div>
 
@@ -69,7 +62,7 @@ export const Intro = () => {
                 xmlns='http://www.w3.org/2000/svg'
                 viewBox='0 0 24 24'
                 fill='currentColor'
-                className='w-5 h-5 text-red-400'
+                className='w-5 h-5 text-accent-text'
               >
                 <path
                   fillRule='evenodd'
@@ -79,7 +72,7 @@ export const Intro = () => {
               </svg>
             </div>
             <div>
-              <span className='text-white'>{t('header.location')}</span>
+              <span className='text-ink'>{t('header.location')}</span>
             </div>
           </div>
 
@@ -89,7 +82,7 @@ export const Intro = () => {
                 xmlns='http://www.w3.org/2000/svg'
                 viewBox='0 0 24 24'
                 fill='currentColor'
-                className='w-5 h-5 text-red-400'
+                className='w-5 h-5 text-accent-text'
               >
                 <path
                   fillRule='evenodd'
@@ -99,7 +92,7 @@ export const Intro = () => {
               </svg>
             </div>
             <div>
-              <span className='text-white'>{t('header.experience')}</span>
+              <span className='text-ink'>{t('header.experience')}</span>
             </div>
           </div>
         </div>

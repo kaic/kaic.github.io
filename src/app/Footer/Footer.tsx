@@ -11,20 +11,20 @@ export const Footer = () => {
   const t = useTranslations('Home.Footer');
 
   return (
-    <footer className='text-white mb-2 sm:mb-4 py-2 sm:py-4 text-center'>
+    <footer className='text-ink mb-2 sm:mb-4 py-2 sm:py-4 text-center'>
       <div className='flex flex-col items-center p-4 space-y-4'>
-        <p className='text-sm text-gray-300 mb-2'>📜 {t('paragraph')}</p>
+        <p className='text-sm text-ink-secondary mb-2'>{t('paragraph')}</p>
         <a
           href={SOURCE_CODE_LINK.url}
           target='_blank'
           rel='noopener noreferrer'
-          className='hover:opacity-80 transition-opacity'
+          className='mm-link'
         >
-          <p className='text-base text-red-400 hover:text-red-300 transition-colors'>{`${sanitizeString(SOURCE_CODE_LINK.url)}`}</p>
+          {sanitizeString(SOURCE_CODE_LINK.url)}
         </a>
       </div>
       <div className='mt-3'>
-        <p className='text-sm text-gray-400'>
+        <p className='text-sm text-ink-tertiary'>
           © Kaic Bento - Software Developer.
         </p>
       </div>

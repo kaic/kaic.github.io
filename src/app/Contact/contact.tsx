@@ -9,10 +9,11 @@ const SocialLinks = [
     descriptionPt: 'Para oportunidades de trabalho ou colaborações em projetos',
     icon: (
       <svg
+        aria-hidden='true'
         xmlns='http://www.w3.org/2000/svg'
         viewBox='0 0 24 24'
         fill='currentColor'
-        className='w-8 h-8 text-red-400'
+        className='w-8 h-8 text-accent-text'
       >
         <path d='M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z' />
         <path d='M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z' />
@@ -29,10 +30,11 @@ const SocialLinks = [
     descriptionPt: 'Veja meus projetos e contribuições',
     icon: (
       <svg
+        aria-hidden='true'
         xmlns='http://www.w3.org/2000/svg'
         viewBox='0 0 24 24'
         fill='currentColor'
-        className='w-8 h-8 text-red-400'
+        className='w-8 h-8 text-accent-text'
       >
         <path
           fillRule='evenodd'
@@ -52,10 +54,11 @@ const SocialLinks = [
     descriptionPt: 'Para networking profissional',
     icon: (
       <svg
+        aria-hidden='true'
         xmlns='http://www.w3.org/2000/svg'
         viewBox='0 0 24 24'
         fill='currentColor'
-        className='w-8 h-8 text-red-400'
+        className='w-8 h-8 text-accent-text'
       >
         <path d='M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z' />
       </svg>
@@ -80,51 +83,50 @@ export const Contact = () => {
   return (
     <article id='contact'>
       <div className='max-w-4xl mx-auto p-6 pb-16 md:p-12 lg:p-20'>
-        <h2 className='text-2xl font-bold text-red-300 text-left mb-8'>
+        <h2 className='font-serif text-2xl font-medium text-accent-text text-left mb-8'>
           {t('section-name')}
         </h2>
 
-        <p className='text-lg mb-10 max-w-2xl'>{t('paragraph')}</p>
+        <p className='mm-reading mb-10'>{t('paragraph')}</p>
 
-        <div className='grid gap-4 sm:gap-6 lg:gap-8'>
+        <ul className='mm-list'>
           {SocialLinks.map(link => (
-            <a
-              key={link.name}
-              href={link.url}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='group flex flex-col sm:flex-row items-start sm:items-center p-5 rounded-lg bg-gray-800 bg-opacity-30 hover:bg-opacity-50 border border-gray-700 hover:border-red-400 transition-all duration-300'
-            >
-              <div className='p-3 rounded-full bg-gray-900 bg-opacity-70 mb-4 sm:mb-0 sm:mr-6 group-hover:bg-red-400 group-hover:bg-opacity-10 transition-all duration-300'>
-                {link.icon}
-              </div>
-
-              <div className='flex-1'>
-                <h3 className='text-lg font-semibold text-white mb-1 group-hover:text-red-400 transition-colors'>
-                  {getLocalizedLabel(link)}
-                </h3>
-                <p className='text-gray-300 text-sm mb-2'>
-                  {getLocalizedDescription(link)}
-                </p>
-                <div className='text-red-400 text-sm font-medium flex items-center'>
-                  <span>{link.display}</span>
-                  <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    viewBox='0 0 20 20'
-                    fill='currentColor'
-                    className='w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform'
-                  >
-                    <path
-                      fillRule='evenodd'
-                      d='M5 10a.75.75 0 01.75-.75h6.638L10.23 7.29a.75.75 0 111.04-1.08l3.5 3.25a.75.75 0 010 1.08l-3.5 3.25a.75.75 0 11-1.04-1.08l2.158-1.96H5.75A.75.75 0 015 10z'
-                      clipRule='evenodd'
-                    />
-                  </svg>
-                </div>
-              </div>
-            </a>
+            <li key={link.name}>
+              <a
+                href={link.url}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='mm-list__item !py-5'
+              >
+                <span className='shrink-0'>{link.icon}</span>
+                <span className='mm-list__main'>
+                  <span className='mm-list__title font-serif text-lg whitespace-normal'>
+                    {getLocalizedLabel(link)}
+                  </span>
+                  <span className='mm-list__meta'>
+                    {getLocalizedDescription(link)}
+                  </span>
+                  <span className='text-accent-text text-sm font-medium break-all'>
+                    {link.display}
+                  </span>
+                </span>
+                <svg
+                  aria-hidden='true'
+                  xmlns='http://www.w3.org/2000/svg'
+                  viewBox='0 0 20 20'
+                  fill='currentColor'
+                  className='w-4 h-4 shrink-0 text-ink-secondary'
+                >
+                  <path
+                    fillRule='evenodd'
+                    d='M5 10a.75.75 0 01.75-.75h6.638L10.23 7.29a.75.75 0 111.04-1.08l3.5 3.25a.75.75 0 010 1.08l-3.5 3.25a.75.75 0 11-1.04-1.08l2.158-1.96H5.75A.75.75 0 015 10z'
+                    clipRule='evenodd'
+                  />
+                </svg>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </article>
   );
