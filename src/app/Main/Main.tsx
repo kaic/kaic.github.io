@@ -29,7 +29,7 @@ export const Main = () => {
             </div>
             <Nav />
           </div>
-          <hr className='mm-rule' />
+          <hr className='mm-rule--double' />
         </header>
         <Intro />
 
