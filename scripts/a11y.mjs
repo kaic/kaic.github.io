@@ -103,6 +103,20 @@ for (const theme of THEMES) {
     if (applied !== theme)
       fail(`data-theme is "${applied}", expected "${theme}"`);
 
+    // Fonts: the design-system families must resolve (a broken next/font
+    // setup silently falls back to the browser default serif). The
+    // "Fallback" face only exists when next/font emitted its CSS.
+    const families = await page.evaluate(() => ({
+      body: getComputedStyle(document.querySelector('.mm')).fontFamily,
+      heading: getComputedStyle(document.querySelector('h1')).fontFamily,
+    }));
+    if (!/IBM Plex Sans Fallback/.test(families.body)) {
+      fail(`body font is not IBM Plex Sans: ${families.body}`);
+    }
+    if (!/Source Serif 4 Fallback/.test(families.heading)) {
+      fail(`heading font is not Source Serif 4: ${families.heading}`);
+    }
+
     const { violations } = await new AxeBuilder({ page })
       .withTags(TAGS)
       .analyze();

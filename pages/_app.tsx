@@ -8,6 +8,7 @@ declare global {
 import '../design-system/css/mm.tokens.css';
 import '../design-system/css/mm.components.css';
 import './globals.css';
+import { fontVariables } from '../src/theme/fonts';
 import { NextIntlClientProvider } from 'next-intl';
 import { useEffect, useState } from 'react';
 
@@ -60,7 +61,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       timeZone='America/Sao_Paulo'
       messages={messages}
     >
-      <div className='mm scroll-smooth antialiased'>
+      <div className={`mm scroll-smooth antialiased ${fontVariables}`}>
         <Component {...pageProps} />
       </div>
     </NextIntlClientProvider>
