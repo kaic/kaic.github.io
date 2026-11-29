@@ -10,35 +10,35 @@ export const Main = () => {
   return (
     <div className='grid grid-rows-[2px_1fr_2px] items-center justify-items-center p-8 pb-4 gap-10 sm:p-20'>
       <main className='w-full max-w-4xl flex flex-col gap-2 row-start-2 items-center sm:items-start'>
-        <div className='w-full flex flex-col sm:flex-row sm:justify-between items-center mb-6'>
-          <div className='flex items-center mb-4 sm:mb-0'>
-            <Image
-              src='/avatar.jpg'
-              alt='My photo'
-              width={120}
-              height={120}
-              priority
-              className='rounded-full border-2 border-accent mr-4'
-            />
-            <div className='sm:block'>
-              <h1 className='font-serif text-2xl font-medium text-ink'>
-                {t('header.title')}
-              </h1>
+        <header className='w-full mb-6'>
+          <div className='mm-masthead flex-col items-center sm:flex-row sm:items-center'>
+            <div className='flex items-center'>
+              <Image
+                src='/avatar.jpg'
+                alt='My photo'
+                width={120}
+                height={120}
+                priority
+                className='rounded-full border-2 border-accent mr-4'
+              />
+              <div className='sm:block'>
+                <h1 className='font-serif text-2xl font-medium text-ink'>
+                  {t('header.title')}
+                </h1>
+              </div>
             </div>
+            <Nav />
           </div>
-          <Nav />
-        </div>
+          <hr className='mm-rule' />
+        </header>
         <Intro />
 
         {/* Newsletter Section - Simple with Conversion Optimized */}
-        <div className='w-full mt-12 bg-surface-raised py-7 px-6 rounded-container border border-line-subtle relative overflow-hidden'>
-          {/* Subtle accent line */}
-          <div className='absolute left-0 top-0 bottom-0 w-1 bg-accent'></div>
-
+        <div className='w-full mt-12 bg-surface-raised py-7 px-6 rounded-container border border-line-subtle'>
           <div className='flex flex-col md:flex-row gap-6 md:gap-8 items-center justify-between'>
             <div className='text-left md:w-2/3'>
               <div className='flex items-center mb-1.5'>
-                <span className='text-xs text-accent-text tracking-wide font-medium'>
+                <span className='mm-overline mm-overline--accent'>
                   {t('newsletter.exclusive')}
                 </span>
               </div>
@@ -96,14 +96,10 @@ export const Main = () => {
                 href='https://kaicbento.substack.com/'
                 target='_blank'
                 rel='noopener noreferrer'
-                className='w-full bg-action-primary hover:bg-action-primary-hover text-action-primary-text font-medium py-3 px-5 rounded-control flex items-center justify-center transition-all duration-200 border border-action-primary'
+                className='mm-btn mm-btn--primary mm-btn--lg w-full'
               >
                 {t('newsletter.cta_button')}
-                <svg
-                  className='w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1'
-                  fill='currentColor'
-                  viewBox='0 0 20 20'
-                >
+                <svg aria-hidden='true' fill='currentColor' viewBox='0 0 20 20'>
                   <path
                     fillRule='evenodd'
                     d='M5 10a.75.75 0 01.75-.75h6.638L10.23 7.29a.75.75 0 111.04-1.08l3.5 3.25a.75.75 0 010 1.08l-3.5 3.25a.75.75 0 11-1.04-1.08l2.158-1.96H5.75A.75.75 0 015 10z'

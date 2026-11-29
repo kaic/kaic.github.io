@@ -12,18 +12,13 @@ export const Intro = () => {
         </h2>
         <p className='mm-reading mb-4'>{t('header.description')}</p>
 
-        <Link
-          href='#articles'
-          className='inline-flex items-center px-5 py-2.5 mt-2 rounded-control border border-accent bg-accent-subtle hover:bg-surface-strong transition-all duration-300'
-        >
-          <span className='font-medium text-ink hover:text-accent-text transition-colors'>
-            {t('header.cta_button')}
-          </span>
+        <Link href='#articles' className='mm-btn mt-2'>
+          {t('header.cta_button')}
           <svg
             xmlns='http://www.w3.org/2000/svg'
             viewBox='0 0 20 20'
             fill='currentColor'
-            className='w-4 h-4 ml-2 text-accent-text group-hover:translate-x-1 transition-transform'
+            aria-hidden='true'
           >
             <path
               fillRule='evenodd'
@@ -34,7 +29,7 @@ export const Intro = () => {
         </Link>
       </div>
 
-      <div className='mb-4 p-3 border-l-2 border-accent'>
+      <div className='mb-4 pt-4 border-t border-line-subtle'>
         <div className='flex flex-col space-y-3'>
           <div className='flex items-center'>
             <div className='w-5 h-5 flex items-center justify-center mr-2'>
