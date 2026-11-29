@@ -24,7 +24,9 @@ export const Footer = () => {
         </a>
       </div>
       <div className='mt-3'>
-        <p className='text-sm text-gray-400'>© Kaic Bento - Software Developer.</p>
+        <p className='text-sm text-gray-400'>
+          © Kaic Bento - Software Developer.
+        </p>
       </div>
     </footer>
   );

@@ -19,7 +19,7 @@ const SocialLinks = [
       </svg>
     ),
     url: 'mailto:me@kaic.me',
-    display: 'me@kaic.me'
+    display: 'me@kaic.me',
   },
   {
     name: 'GitHub',
@@ -42,7 +42,7 @@ const SocialLinks = [
       </svg>
     ),
     url: 'https://github.com/kaic',
-    display: 'github.com/kaic'
+    display: 'github.com/kaic',
   },
   {
     name: 'LinkedIn',
@@ -61,29 +61,31 @@ const SocialLinks = [
       </svg>
     ),
     url: 'https://linkedin.com/in/kaicbento',
-    display: 'linkedin.com/in/kaicbento'
+    display: 'linkedin.com/in/kaicbento',
   },
 ];
 
 export const Contact = () => {
   const t = useTranslations('Home.Contact');
   const locale = useLocale();
-  
-  const getLocalizedLabel = (link: typeof SocialLinks[0]) => {
+
+  const getLocalizedLabel = (link: (typeof SocialLinks)[0]) => {
     return locale === 'pt-br' ? link.labelPt : link.label;
   };
-  
-  const getLocalizedDescription = (link: typeof SocialLinks[0]) => {
+
+  const getLocalizedDescription = (link: (typeof SocialLinks)[0]) => {
     return locale === 'pt-br' ? link.descriptionPt : link.description;
   };
 
   return (
     <article id='contact'>
       <div className='max-w-4xl mx-auto p-6 pb-16 md:p-12 lg:p-20'>
-        <h2 className='text-2xl font-bold text-red-300 text-left mb-8'>{t('section-name')}</h2>
-        
+        <h2 className='text-2xl font-bold text-red-300 text-left mb-8'>
+          {t('section-name')}
+        </h2>
+
         <p className='text-lg mb-10 max-w-2xl'>{t('paragraph')}</p>
-        
+
         <div className='grid gap-4 sm:gap-6 lg:gap-8'>
           {SocialLinks.map(link => (
             <a
@@ -96,16 +98,27 @@ export const Contact = () => {
               <div className='p-3 rounded-full bg-gray-900 bg-opacity-70 mb-4 sm:mb-0 sm:mr-6 group-hover:bg-red-400 group-hover:bg-opacity-10 transition-all duration-300'>
                 {link.icon}
               </div>
-              
+
               <div className='flex-1'>
                 <h3 className='text-lg font-semibold text-white mb-1 group-hover:text-red-400 transition-colors'>
                   {getLocalizedLabel(link)}
                 </h3>
-                <p className='text-gray-300 text-sm mb-2'>{getLocalizedDescription(link)}</p>
+                <p className='text-gray-300 text-sm mb-2'>
+                  {getLocalizedDescription(link)}
+                </p>
                 <div className='text-red-400 text-sm font-medium flex items-center'>
                   <span>{link.display}</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform">
-                    <path fillRule="evenodd" d="M5 10a.75.75 0 01.75-.75h6.638L10.23 7.29a.75.75 0 111.04-1.08l3.5 3.25a.75.75 0 010 1.08l-3.5 3.25a.75.75 0 11-1.04-1.08l2.158-1.96H5.75A.75.75 0 015 10z" clipRule="evenodd" />
+                  <svg
+                    xmlns='http://www.w3.org/2000/svg'
+                    viewBox='0 0 20 20'
+                    fill='currentColor'
+                    className='w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform'
+                  >
+                    <path
+                      fillRule='evenodd'
+                      d='M5 10a.75.75 0 01.75-.75h6.638L10.23 7.29a.75.75 0 111.04-1.08l3.5 3.25a.75.75 0 010 1.08l-3.5 3.25a.75.75 0 11-1.04-1.08l2.158-1.96H5.75A.75.75 0 015 10z'
+                      clipRule='evenodd'
+                    />
                   </svg>
                 </div>
               </div>

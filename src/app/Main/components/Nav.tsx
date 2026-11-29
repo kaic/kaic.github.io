@@ -10,7 +10,7 @@ const navList = [
 
 export const Nav = () => {
   const t = useTranslations('Home.Main');
-  
+
   return (
     <nav className='flex flex-col items-end'>
       <div className='mb-2'>
@@ -18,7 +18,7 @@ export const Nav = () => {
       </div>
       <ul className='flex items-center gap-2 sm:gap-4 md:gap-6'>
         {navList.map(nav => (
-          <li key={nav.id} className="text-center min-w-[60px] sm:min-w-[80px]">
+          <li key={nav.id} className='text-center min-w-[60px] sm:min-w-[80px]'>
             <a
               href={`#${nav.link}`}
               className='text-red-400 hover:opacity-80 transition-opacity active:text-red-900 px-0.5 sm:px-1 py-1 text-sm sm:text-base font-medium inline-block relative after:content-[""] after:absolute after:w-0 after:h-0.5 after:bg-red-400 after:left-1/2 after:-translate-x-1/2 after:-bottom-0.5 after:transition-all hover:after:w-full'

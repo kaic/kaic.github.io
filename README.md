@@ -17,7 +17,7 @@ The source code is on the `main` branch, and the production build is automatical
 - `src/app`: Main application components organized by section
   - `About`, `Articles`, `Contact`, etc: Section-specific components
   - `Components`: Reusable UI components
-- `docs`: Documentation and project assets 
+- `docs`: Documentation and project assets
   - `tech-debts.md`: List of identified technical debts and future improvements
 - Configuration files: next.config.js, eslint.config.mjs, .prettierrc.json
 
