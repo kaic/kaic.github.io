@@ -1,5 +1,6 @@
 import { Html, Head, Main, NextScript } from 'next/document';
 import { fontVariables } from '../src/theme/fonts';
+import { themeInitScript } from '../src/theme/theme';
 
 const GA_TRACKING_ID = 'G-HPDY1JZJ7G';
 
@@ -13,6 +14,9 @@ export default function MyDocument() {
     >
       <Head>
         <link rel='icon' href='/favicon.ico' />
+
+        {/* Theme: set data-theme before first paint (no flash) */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
 
         {/* Umami */}
         <script
