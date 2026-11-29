@@ -1,10 +1,16 @@
 import { Html, Head, Main, NextScript } from 'next/document';
+import { fontVariables } from '../src/theme/fonts';
 
 const GA_TRACKING_ID = 'G-HPDY1JZJ7G';
 
 export default function MyDocument() {
   return (
-    <Html lang='en'>
+    <Html
+      lang='en'
+      className={fontVariables}
+      data-theme='dark'
+      data-register='archive'
+    >
       <Head>
         <link rel='icon' href='/favicon.ico' />
 

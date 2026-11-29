@@ -5,17 +5,12 @@ declare global {
     changeLanguage: (newLocale: string) => void;
   }
 }
-import { Source_Code_Pro } from 'next/font/google';
+import '../design-system/css/mm.tokens.css';
+import '../design-system/css/mm.components.css';
 import './globals.css';
+import { sourceCodePro } from '../src/theme/fonts';
 import { NextIntlClientProvider } from 'next-intl';
 import { useEffect, useState } from 'react';
-
-const sourceCodePro = Source_Code_Pro({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-source-code-pro',
-});
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   const [locale, setLocale] = useState('en');
