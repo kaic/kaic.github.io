@@ -2,9 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Font families: map the design-system stacks to the next/font variables. */
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --font-serif:
+    var(--font-source-serif), 'Source Serif 4', 'Source Serif Pro', Georgia,
+    serif;
+  --font-sans:
+    var(--font-plex-sans), 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-condensed:
+    var(--font-plex-condensed), 'IBM Plex Sans Condensed', 'IBM Plex Sans',
+    'Arial Narrow', sans-serif;
+  --font-mono:
+    var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  /* Legacy variables, now aliases of the semantic tokens. */
+  --background: var(--surface-page);
+  --foreground: var(--text-primary);
 }
 
 html {
