@@ -12,20 +12,20 @@
   --font-condensed:
     var(--font-plex-condensed), 'IBM Plex Sans Condensed', 'IBM Plex Sans',
     'Arial Narrow', sans-serif;
-  --font-mono:
-    var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-
-  /* Legacy variables, now aliases of the semantic tokens. */
-  --background: var(--surface-page);
-  --foreground: var(--text-primary);
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  color: var(--foreground);
-  background: var(--background);
+  color: var(--text-primary);
+  background: var(--surface-page);
   font-family: var(--font-sans);
 }

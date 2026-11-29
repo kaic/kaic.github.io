@@ -1,5 +1,4 @@
 import {
-  IBM_Plex_Mono,
   IBM_Plex_Sans,
   IBM_Plex_Sans_Condensed,
   Source_Serif_4,
@@ -26,17 +25,8 @@ export const plexCondensed = IBM_Plex_Sans_Condensed({
   variable: '--font-plex-condensed',
 });
 
-export const plexMono = IBM_Plex_Mono({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-plex-mono',
-});
-
 export const fontVariables = [
   sourceSerif.variable,
   plexSans.variable,
   plexCondensed.variable,
-  plexMono.variable,
 ].join(' ');
