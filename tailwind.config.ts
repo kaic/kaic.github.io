@@ -1,6 +1,8 @@
 import type { Config } from 'tailwindcss';
 
 export default {
+  // Utilities must beat the design-system base reset (`.mm p { margin: 0 }`).
+  important: '.mm',
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/**/*.{js,ts,jsx,tsx,mdx}',
