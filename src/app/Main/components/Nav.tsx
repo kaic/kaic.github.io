@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { LanguageSwitcher } from '@src/LanguagueSwitcher';
+import { ThemeToggle } from '@src/theme/ThemeToggle';
 
 const navList = [
   { id: 1, name: 'projects', link: 'projects' },
@@ -13,7 +14,8 @@ export const Nav = () => {
 
   return (
     <nav className='flex flex-col items-end'>
-      <div className='mb-2'>
+      <div className='mb-2 flex flex-wrap items-center justify-end gap-2'>
+        <ThemeToggle />
         <LanguageSwitcher />
       </div>
       <ul className='flex items-center gap-2 sm:gap-4 md:gap-6'>

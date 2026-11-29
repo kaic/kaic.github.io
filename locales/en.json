@@ -1,6 +1,11 @@
 {
   "Home": {
     "Main": {
+      "theme": {
+        "label": "Theme",
+        "light": "Light",
+        "dark": "Dark"
+      },
       "nav": {
         "articles": "My Articles",
         "projects": "Projects",
