@@ -13,14 +13,14 @@ export const Footer = () => {
   return (
     <footer className='text-ink mb-2 sm:mb-4 py-2 sm:py-4 text-center'>
       <div className='flex flex-col items-center p-4 space-y-4'>
-        <p className='text-sm text-ink-secondary mb-2'>📜 {t('paragraph')}</p>
+        <p className='text-sm text-ink-secondary mb-2'>{t('paragraph')}</p>
         <a
           href={SOURCE_CODE_LINK.url}
           target='_blank'
           rel='noopener noreferrer'
-          className='hover:opacity-80 transition-opacity'
+          className='mm-link'
         >
-          <p className='text-base text-accent-text underline hover:text-ink transition-colors'>{`${sanitizeString(SOURCE_CODE_LINK.url)}`}</p>
+          {sanitizeString(SOURCE_CODE_LINK.url)}
         </a>
       </div>
       <div className='mt-3'>
