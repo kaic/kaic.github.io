@@ -60,7 +60,7 @@ Este documento lista as pendências técnicas que foram identificadas durante o 
 
 ## Melhorias Realizadas
 
-1. **Responsividade Aprimorada**: 
+1. **Responsividade Aprimorada**:
    - Ajustes nos espaçamentos e tamanhos para dispositivos móveis
    - Melhorias na navegação e no layout de artigos
    - Solução para problemas de hidratação no componente de troca de idioma

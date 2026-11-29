@@ -33,17 +33,20 @@ export interface IProject {
   repo?: string;
 }
 
-export const formatArticleDate = (dateString: string, locale: string = 'en'): string => {
+export const formatArticleDate = (
+  dateString: string,
+  locale: string = 'en'
+): string => {
   // Adding T12:00:00 to ensure the date is interpreted at noon in local timezone
   // This prevents timezone issues where dates can appear as the previous day
   const date = new Date(`${dateString}T12:00:00`);
   // Map the locale to the correct format for Intl.DateTimeFormat
   const dateLocale = locale === 'pt-br' ? 'pt-BR' : 'en-US';
-  
-  return new Intl.DateTimeFormat(dateLocale, { 
-    year: 'numeric', 
-    month: 'short', 
-    day: 'numeric' 
+
+  return new Intl.DateTimeFormat(dateLocale, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
   }).format(date);
 };
 
