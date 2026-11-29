@@ -81,7 +81,7 @@ function Projects() {
             {t('section-name')}
           </h2>
         </div>
-        <ul className='grid gap-6 sm:gap-8 mb-6 sm:mb-8'>
+        <ul className='mm-list mb-6 sm:mb-8'>
           {projectsList.map((project, index) => {
             const repo = getRepoSlug(project);
             const stars = repo ? starsByRepo[repo] : undefined;
