@@ -1,4 +1,4 @@
-import { IProject, IProjectLink } from '@src/utils';
+import { IProject, IProjectLink, linkButtonStyle } from '@src/utils';
 
 interface ProjectCardProps {
   project: IProject;
@@ -49,34 +49,16 @@ const ProjectLinkIcon = ({ type }: { type: string }) => {
   }
 };
 
-// Get style for project link type
-const getProjectLinkStyle = (type: string): string => {
-  switch (type) {
-    case 'github':
-      return 'bg-purple-500 bg-opacity-20 text-purple-300 border-purple-500 hover:bg-opacity-30';
-    case 'download':
-      return 'bg-green-500 bg-opacity-20 text-green-300 border-green-500 hover:bg-opacity-30';
-    case 'demo':
-      return 'bg-blue-500 bg-opacity-20 text-blue-300 border-blue-500 hover:bg-opacity-30';
-    case 'website':
-      return 'bg-orange-500 bg-opacity-20 text-orange-300 border-orange-500 hover:bg-opacity-30';
-    default:
-      return 'bg-red-500 bg-opacity-20 text-red-300 border-red-500 hover:bg-opacity-30';
-  }
-};
-
 // Status badge component
 const StatusBadge = ({ status }: { status: string }) => {
   const getStatusStyle = () => {
     switch (status) {
       case 'active':
-        return 'bg-green-500 bg-opacity-20 text-green-300 border-green-500';
+        return 'mm-badge--success';
       case 'in-development':
-        return 'bg-yellow-500 bg-opacity-20 text-yellow-300 border-yellow-500';
-      case 'archived':
-        return 'bg-gray-500 bg-opacity-20 text-gray-300 border-gray-500';
+        return 'mm-badge--warning';
       default:
-        return 'bg-gray-500 bg-opacity-20 text-gray-300 border-gray-500';
+        return '';
     }
   };
 
@@ -94,11 +76,7 @@ const StatusBadge = ({ status }: { status: string }) => {
   };
 
   return (
-    <span
-      className={`px-2 py-1 rounded-md text-xs border border-opacity-30 ${getStatusStyle()}`}
-    >
-      {getStatusLabel()}
-    </span>
+    <span className={`mm-badge ${getStatusStyle()}`}>{getStatusLabel()}</span>
   );
 };
 
@@ -109,7 +87,7 @@ const ProjectLinkButton = ({ link }: { link: IProjectLink }) => {
       href={link.url}
       target='_blank'
       rel='noopener noreferrer'
-      className={`hover:opacity-90 transition-all active:scale-95 inline-flex items-center px-4 py-2 rounded-md text-sm border border-opacity-30 ${getProjectLinkStyle(link.type)}`}
+      className={`hover:opacity-90 transition-all active:scale-95 inline-flex items-center px-4 py-2 rounded-control text-sm border ${linkButtonStyle}`}
     >
       <ProjectLinkIcon type={link.type} />
       {link.label}
@@ -133,10 +111,10 @@ export const ProjectCard = ({ project, stars }: ProjectCardProps) => {
   const displayStars = typeof stars === 'number' ? stars : '—';
 
   return (
-    <div className='p-5 sm:p-6 text-left block rounded-lg border border-gray-800 shadow-md hover:border-red-400 hover:border-opacity-50 transition-all duration-300'>
+    <div className='p-5 sm:p-6 text-left block rounded-container border border-line-subtle hover:border-accent transition-all duration-300'>
       {/* Project Image */}
       {project.image && (
-        <div className='mb-4 rounded-lg overflow-hidden border border-gray-700'>
+        <div className='mb-4 rounded-container overflow-hidden border border-line'>
           <img
             src={project.image}
             alt={project.title}
@@ -148,8 +126,10 @@ export const ProjectCard = ({ project, stars }: ProjectCardProps) => {
       {/* Header with title and status */}
       <div className='flex justify-between items-start mb-3'>
         <div>
-          <h3 className='text-xl font-bold text-red-400'>{project.title}</h3>
-          <div className='flex items-center gap-2 text-amber-300 text-sm mt-1'>
+          <h3 className='font-serif text-xl font-medium text-accent-text'>
+            {project.title}
+          </h3>
+          <div className='flex items-center gap-2 text-ink-secondary text-sm mt-1'>
             <svg
               xmlns='http://www.w3.org/2000/svg'
               viewBox='0 0 20 20'
@@ -165,7 +145,7 @@ export const ProjectCard = ({ project, stars }: ProjectCardProps) => {
       </div>
 
       {/* Description */}
-      <p className='text-gray-200 text-base mb-4'>{project.description}</p>
+      <p className='mm-reading mb-4'>{project.description}</p>
 
       {/* Technologies */}
       {project.technologies && project.technologies.length > 0 && (
@@ -173,7 +153,7 @@ export const ProjectCard = ({ project, stars }: ProjectCardProps) => {
           {project.technologies.map((tech, index) => (
             <span
               key={index}
-              className='px-2 py-1 rounded-md bg-gray-800 bg-opacity-50 text-gray-300 text-xs border border-gray-700'
+              className='px-2 py-1 rounded-control bg-surface-sunken text-ink-secondary text-xs border border-line'
             >
               {tech}
             </span>
@@ -182,7 +162,7 @@ export const ProjectCard = ({ project, stars }: ProjectCardProps) => {
       )}
 
       {/* Action Links */}
-      <div className='flex flex-wrap gap-2 pt-4 border-t border-gray-700 border-opacity-50'>
+      <div className='flex flex-wrap gap-2 pt-4 border-t border-line-subtle'>
         {project.links.map((link, index) => (
           <ProjectLinkButton key={index} link={link} />
         ))}

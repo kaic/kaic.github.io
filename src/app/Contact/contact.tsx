@@ -12,7 +12,7 @@ const SocialLinks = [
         xmlns='http://www.w3.org/2000/svg'
         viewBox='0 0 24 24'
         fill='currentColor'
-        className='w-8 h-8 text-red-400'
+        className='w-8 h-8 text-accent-text'
       >
         <path d='M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z' />
         <path d='M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z' />
@@ -32,7 +32,7 @@ const SocialLinks = [
         xmlns='http://www.w3.org/2000/svg'
         viewBox='0 0 24 24'
         fill='currentColor'
-        className='w-8 h-8 text-red-400'
+        className='w-8 h-8 text-accent-text'
       >
         <path
           fillRule='evenodd'
@@ -55,7 +55,7 @@ const SocialLinks = [
         xmlns='http://www.w3.org/2000/svg'
         viewBox='0 0 24 24'
         fill='currentColor'
-        className='w-8 h-8 text-red-400'
+        className='w-8 h-8 text-accent-text'
       >
         <path d='M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z' />
       </svg>
@@ -80,11 +80,11 @@ export const Contact = () => {
   return (
     <article id='contact'>
       <div className='max-w-4xl mx-auto p-6 pb-16 md:p-12 lg:p-20'>
-        <h2 className='text-2xl font-bold text-red-300 text-left mb-8'>
+        <h2 className='font-serif text-2xl font-medium text-accent-text text-left mb-8'>
           {t('section-name')}
         </h2>
 
-        <p className='text-lg mb-10 max-w-2xl'>{t('paragraph')}</p>
+        <p className='mm-reading mb-10'>{t('paragraph')}</p>
 
         <div className='grid gap-4 sm:gap-6 lg:gap-8'>
           {SocialLinks.map(link => (
@@ -93,20 +93,20 @@ export const Contact = () => {
               href={link.url}
               target='_blank'
               rel='noopener noreferrer'
-              className='group flex flex-col sm:flex-row items-start sm:items-center p-5 rounded-lg bg-gray-800 bg-opacity-30 hover:bg-opacity-50 border border-gray-700 hover:border-red-400 transition-all duration-300'
+              className='group flex flex-col sm:flex-row items-start sm:items-center p-5 rounded-container bg-surface-raised hover:bg-surface-sunken border border-line hover:border-accent transition-all duration-300'
             >
-              <div className='p-3 rounded-full bg-gray-900 bg-opacity-70 mb-4 sm:mb-0 sm:mr-6 group-hover:bg-red-400 group-hover:bg-opacity-10 transition-all duration-300'>
+              <div className='p-3 rounded-container bg-surface-sunken mb-4 sm:mb-0 sm:mr-6 group-hover:bg-accent-subtle transition-all duration-300'>
                 {link.icon}
               </div>
 
               <div className='flex-1'>
-                <h3 className='text-lg font-semibold text-white mb-1 group-hover:text-red-400 transition-colors'>
+                <h3 className='font-serif text-lg font-medium text-ink mb-1 group-hover:text-accent-text transition-colors'>
                   {getLocalizedLabel(link)}
                 </h3>
-                <p className='text-gray-300 text-sm mb-2'>
+                <p className='text-ink-secondary text-sm mb-2'>
                   {getLocalizedDescription(link)}
                 </p>
-                <div className='text-red-400 text-sm font-medium flex items-center'>
+                <div className='text-accent-text text-sm font-medium flex items-center'>
                   <span>{link.display}</span>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'

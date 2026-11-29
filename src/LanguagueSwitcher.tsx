@@ -15,12 +15,12 @@ export const LanguageSwitcher = () => {
   // Renderiza um placeholder com a mesma estrutura durante SSR
   if (!mounted) {
     return (
-      <div className='flex items-center space-x-3 text-center p-1 rounded-full bg-gray-800 bg-opacity-30'>
-        <span className='text-xs font-medium px-2 py-1 rounded-full text-gray-300'>
+      <div className='flex items-center space-x-3 text-center p-1 rounded-control bg-surface-sunken'>
+        <span className='text-xs font-medium px-2 py-1 rounded-control text-ink-secondary'>
           EN
         </span>
-        <span className='text-gray-500'>|</span>
-        <span className='text-xs font-medium px-2 py-1 rounded-full text-gray-300'>
+        <span className='text-ink-tertiary'>|</span>
+        <span className='text-xs font-medium px-2 py-1 rounded-control text-ink-secondary'>
           PT-BR
         </span>
       </div>
@@ -32,25 +32,25 @@ export const LanguageSwitcher = () => {
   };
 
   return (
-    <div className='flex items-center space-x-3 text-center p-1 rounded-full bg-gray-800 bg-opacity-30'>
+    <div className='flex items-center space-x-3 text-center p-1 rounded-control bg-surface-sunken'>
       <button
         onClick={() => switchLocale('en')}
-        className={`text-xs font-medium px-2 py-1 rounded-full transition-all duration-200 ${
+        className={`text-xs font-medium px-2 py-1 rounded-control transition-all duration-200 ${
           currentLocale === 'en'
-            ? 'text-red-400'
-            : 'text-gray-300 hover:text-gray-100'
+            ? 'text-accent-text'
+            : 'text-ink-secondary hover:text-ink'
         }`}
         aria-label='Switch to English'
       >
         EN
       </button>
-      <span className='text-gray-500'>|</span>
+      <span className='text-ink-tertiary'>|</span>
       <button
         onClick={() => switchLocale('pt-br')}
-        className={`text-xs font-medium px-2 py-1 rounded-full transition-all duration-200 ${
+        className={`text-xs font-medium px-2 py-1 rounded-control transition-all duration-200 ${
           currentLocale === 'pt-br'
-            ? 'text-red-400'
-            : 'text-gray-300 hover:text-gray-100'
+            ? 'text-accent-text'
+            : 'text-ink-secondary hover:text-ink'
         }`}
         aria-label='Mudar para Português'
       >

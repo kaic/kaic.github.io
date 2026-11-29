@@ -35,6 +35,11 @@ export default {
           subtle: 'var(--accent-subtle)',
           on: 'var(--accent-on-fill)',
         },
+        action: {
+          primary: 'var(--action-primary-bg)',
+          'primary-hover': 'var(--action-primary-bg-hover)',
+          'primary-text': 'var(--action-primary-text)',
+        },
         link: {
           DEFAULT: 'var(--link)',
           hover: 'var(--link-hover)',

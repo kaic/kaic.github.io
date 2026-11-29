@@ -18,10 +18,10 @@ export const Main = () => {
               width={120}
               height={120}
               priority
-              className='rounded-full border-2 border-red-400 mr-4'
+              className='rounded-full border-2 border-accent mr-4'
             />
             <div className='sm:block'>
-              <h1 className='text-2xl font-bold text-white'>
+              <h1 className='font-serif text-2xl font-medium text-ink'>
                 {t('header.title')}
               </h1>
             </div>
@@ -31,29 +31,29 @@ export const Main = () => {
         <Intro />
 
         {/* Newsletter Section - Simple with Conversion Optimized */}
-        <div className='w-full mt-12 bg-gray-900 py-7 px-6 rounded-lg border border-gray-800 relative overflow-hidden'>
+        <div className='w-full mt-12 bg-surface-raised py-7 px-6 rounded-container border border-line-subtle relative overflow-hidden'>
           {/* Subtle accent line */}
-          <div className='absolute left-0 top-0 bottom-0 w-1 bg-red-400 opacity-80'></div>
+          <div className='absolute left-0 top-0 bottom-0 w-1 bg-accent'></div>
 
           <div className='flex flex-col md:flex-row gap-6 md:gap-8 items-center justify-between'>
             <div className='text-left md:w-2/3'>
               <div className='flex items-center mb-1.5'>
-                <span className='text-xs text-red-400 tracking-wide font-medium'>
+                <span className='text-xs text-accent-text tracking-wide font-medium'>
                   {t('newsletter.exclusive')}
                 </span>
               </div>
-              <h2 className='text-xl font-bold text-white mb-2'>
+              <h2 className='font-serif text-xl font-medium text-ink mb-2'>
                 {t('newsletter.title')}
               </h2>
-              <p className='text-gray-300 text-sm mb-4'>
+              <p className='text-ink-secondary text-sm mb-4'>
                 {t('newsletter.description')}
               </p>
 
               <div className='flex items-center space-x-3 mb-2'>
-                <div className='flex items-center text-xs text-gray-400'>
+                <div className='flex items-center text-xs text-ink-tertiary'>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
-                    className='h-3.5 w-3.5 mr-1.5 text-red-400'
+                    className='h-3.5 w-3.5 mr-1.5 text-accent-text'
                     viewBox='0 0 20 20'
                     fill='currentColor'
                   >
@@ -65,10 +65,10 @@ export const Main = () => {
                   </svg>
                   {t('newsletter.frequency')}
                 </div>
-                <div className='flex items-center text-xs text-gray-400'>
+                <div className='flex items-center text-xs text-ink-tertiary'>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
-                    className='h-3.5 w-3.5 mr-1.5 text-red-400'
+                    className='h-3.5 w-3.5 mr-1.5 text-accent-text'
                     viewBox='0 0 20 20'
                     fill='currentColor'
                   >
@@ -78,12 +78,12 @@ export const Main = () => {
                 </div>
               </div>
 
-              <div className='text-xs text-gray-400 flex items-center'>
+              <div className='text-xs text-ink-tertiary flex items-center'>
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
                   viewBox='0 0 20 20'
                   fill='currentColor'
-                  className='w-3.5 h-3.5 mr-1.5 text-red-400'
+                  className='w-3.5 h-3.5 mr-1.5 text-accent-text'
                 >
                   <path d='M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z' />
                 </svg>
@@ -96,7 +96,7 @@ export const Main = () => {
                 href='https://kaicbento.substack.com/'
                 target='_blank'
                 rel='noopener noreferrer'
-                className='w-full bg-red-500 hover:bg-red-600 text-white font-medium py-3 px-5 rounded flex items-center justify-center transition-all duration-200 border border-red-600'
+                className='w-full bg-action-primary hover:bg-action-primary-hover text-action-primary-text font-medium py-3 px-5 rounded-control flex items-center justify-center transition-all duration-200 border border-action-primary'
               >
                 {t('newsletter.cta_button')}
                 <svg
@@ -112,7 +112,7 @@ export const Main = () => {
                 </svg>
               </a>
 
-              <span className='text-xs text-gray-500 mt-2 opacity-80'>
+              <span className='text-xs text-ink-tertiary mt-2'>
                 {t('newsletter.guarantee')}
               </span>
             </div>
